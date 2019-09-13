@@ -231,6 +231,7 @@ Valid project must be a dictionary with these keys:
 - *avatar*: name of the scene containing the avatar ready for animation with ReVA toolkit
 - *calibration*: path to a valid calibration json
 - *mapping*: path to a valid mapping json
+- *osc_port*: number of the OSC port to receive live data
 - *animations*: a list of dictionaries, see below for specification of a valid animation_ref
 
 ### animation_ref
