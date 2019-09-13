@@ -2,10 +2,10 @@
 
 The Godot application is using json files to store animations and configurations.
 
-- [general](#general)
-- [animation](#animation)
-- [calibration](#calibration)
-- [mapping](#mapping)
+- [general](#general-)
+- [animation](#animation-)
+- [calibration](#calibration-)
+- [mapping](#mapping-)
 
 ## general [^](#reva-file-specifications)
 
