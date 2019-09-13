@@ -244,7 +244,8 @@ Valid point_weight must be a **list** of dictionaries with these keys:
 	"loop": "none|normal|palindrome",
 	"speed": 1.0,
 	"button": false,
-	"label": "smile"
+	"label": "smile",
+	"color": [1.0,1.0,1.0]
 }
 ```
 
@@ -253,3 +254,4 @@ Valid point_weight must be a **list** of dictionaries with these keys:
 - *speed*: multiplier on the animation original speed
 - *button*: if set to true, a button will be displayed in the UI
 - *label*: label to display on the button, name of the animation file by default
+- *color*: RGB color of the button background
