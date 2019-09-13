@@ -220,7 +220,6 @@ Valid project must be a dictionary with these keys:
 	"version" : 1,
 	"display_name": "Openface project",
 	"avatar": "joan",
-	"calibration": "calibration.json",
 	"mapping": "mapping.json",
 	"osc_port": 25000,
 	"animation_refs": []
@@ -229,7 +228,6 @@ Valid project must be a dictionary with these keys:
 
 - *display_name*: string displayed in UI
 - *avatar*: name of the scene containing the avatar ready for animation with ReVA toolkit
-- *calibration*: path to a valid calibration json
 - *mapping*: path to a valid mapping json
 - *osc_port*: number of the OSC port to receive live data
 - *animations*: a list of dictionaries, see below for specification of a valid animation_ref
@@ -241,6 +239,7 @@ Valid point_weight must be a **list** of dictionaries with these keys:
 ```json
 {
 	"path": "smile.json",
+	"calibration": "calibration.json",
 	"loop": "none|normal|palindrome",
 	"speed": 1.0,
 	"button": false,
@@ -250,6 +249,7 @@ Valid point_weight must be a **list** of dictionaries with these keys:
 ```
 
 - *path*: path to a valid animation json
+- *calibration*: path to a valid calibration json
 - *loop*: defines the behaviour of the playhead at the end of the animation, **none** will stop the playback, **normal** will go back to time 0 and start playing again, **palindrome** will start reading the animation in reverse
 - *speed*: multiplier on the animation original speed
 - *button*: if set to true, a button will be displayed in the UI
