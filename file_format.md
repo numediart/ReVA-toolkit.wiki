@@ -1,6 +1,6 @@
 # ReVA file specifications
 
-The Godot application is using json files to stores animations and configurations.
+The Godot application is using json files to store animations and configurations.
 
 ## general
 
@@ -32,7 +32,7 @@ Valid animation must be a dictionary with these keys:
 }
 ```
 
-- *display_name*: string displayed in the UI
+- *display_name*: string displayed in UI
 - *frames*: a list of dictionaries, see below for specification of a valid frame
 - *gaze_count*: number of gaze rotations in each frame
 - *point_count*: number of point positions in each frame
@@ -96,9 +96,9 @@ If present, the animation.video must be a dictionary containing these keys:
 
 ## calibration
 
-Once the animation loaded, it must be adjusted on the 3D model.
+Once animation is loaded, it must be adjusted on the 3D model.
 
-The application have functionalities to adjust group of points and calibrte them independently or in a hierarchy.
+The application have functionalities to adjust group of points and calibrate them independently or in a hierarchy.
 
 Valid calibration must be a dictionary structured like this:
 
@@ -111,7 +111,7 @@ Valid calibration must be a dictionary structured like this:
 }
 ```
 
-- *display_name*: string displayed in the UI
+- *display_name*: string displayed in UI
 - *groups*: a list of dictionaries, see below for specification of a valid group
 
 ### group
@@ -131,7 +131,7 @@ Valid calibration must be a dictionary structured like this:
 ```
 
 - *name*: **unique** name of the group
-- *display_name*: string displayed in the UI
+- *display_name*: string displayed in UI
 - *points*: list of indices of points registered in the group, must be in the range [0, animation.point_count] to be considered
-- *correction*: dictionary containing a correction matrix splitted into euler rotation, translation XYZ and scale
+- *correction*: dictionary containing a correction matrix splitted into euler rotation, translation XYZ and scale XYZ
 - *parent*: name of the parent group, can be set to undefined or empty string
