@@ -6,6 +6,7 @@ The Godot application is using json files to store animations and configurations
 - [animation](#animation-)
 - [calibration](#calibration-)
 - [mapping](#mapping-)
+- [project](#project-)
 
 ## general [^](#reva-file-specifications)
 
@@ -131,7 +132,8 @@ Valid calibration must be a dictionary structured like this:
 		"translation": [0.0,0.0,0.0],
 		"scale": [1.0,1.0,1.0]
 	},
-	"parent" : "eye_right"
+	"parent" : "eye_right",
+	"color" : [1.0,1.0,1.0]
 }
 ```
 
@@ -140,6 +142,7 @@ Valid calibration must be a dictionary structured like this:
 - *points*: list of indices of points registered in the group, must be in the range [0, animation.point_count] to be considered
 - *correction*: dictionary containing a correction matrix splitted into euler rotation, translation XYZ and scale XYZ (world space)
 - *parent*: name of the parent group, can be set to undefined or empty string
+- *color*: RGB color of the group
 
 ## mapping [^](#reva-file-specifications)
 
@@ -196,22 +199,56 @@ Valid map must be a dictionary with these keys:
 Valid point_weight must be a **list** of dictionaries with these keys:
 
 ```json
-[
-	{ 
-		"id": 0,
-		"weight": 1.0
-	},
-	{ 
-		"id": 1,
-		"weight": 0.5
-	}
-	{ 
-		"id": 3,
-		"weight": 0.01
-	},
-	...
-]
+{ 
+	"id": 0,
+	"weight": 1.0
+}
 ```
 
 - *id*: index of the animation point, must be in the range [0, animation.point_count] to be considered
 - *weight*: weight of the point on rotation or translation
+
+## project [^](#reva-file-specifications)
+
+A project is a fast way to reload set of files at once.
+
+Valid project must be a dictionary with these keys:
+
+```json
+{
+	"type" : "ReVA_project",
+	"version" : 1,
+	"display_name": "Openface project",
+	"avatar": "joan",
+	"calibration": "calibration.json",
+	"mapping": "mapping.json",
+	"osc_port": 25000,
+	"animation_refs": []
+}
+```
+
+- *display_name*: string displayed in UI
+- *avatar*: name of the scene containing the avatar ready for animation with ReVA toolkit
+- *calibration*: path to a valid calibration json
+- *mapping*: path to a valid mapping json
+- *animations*: a list of dictionaries, see below for specification of a valid animation_ref
+
+### animation_ref
+
+Valid point_weight must be a **list** of dictionaries with these keys:
+
+```json
+{
+	"path": "smile.json",
+	"loop": "none|normal|palindrome",
+	"speed": 1.0,
+	"button": false,
+	"label": "smile"
+}
+```
+
+- *path*: path to a valid animation json
+- *loop*: defines the behaviour of the playhead at the end of the animation, **none** will stop the playback, **normal** will go back to time 0 and start playing again, **palindrome** will start reading the animation in reverse
+- *speed*: multiplier on the animation original speed
+- *button*: if set to true, a button will be displayed in the UI
+- *label*: label to display on the button, name of the animation file by default
