@@ -208,7 +208,8 @@ Valid point_weight must be a **list** of dictionaries with these keys:
 	{ 
 		"id": 3,
 		"weight": 0.01
-	}
+	},
+	...
 ]
 ```
 
