@@ -7,11 +7,11 @@ The Godot application is using json files to store animations and configurations
 - [calibration](#calibration)
 - [mapping](#mapping)
 
-## general [^](#ReVA file specifications)
+## general [^](#reva-file-specifications)
 
 All euler rotations will be applied using **XYZ** order in Godot.
 
-## animation [^](#ReVA file specifications)
+## animation [^](#reva-file-specifications)
 
 An animation is a set of frames packed in a file.
 
@@ -99,7 +99,7 @@ If present, the animation.video must be a dictionary containing these keys:
 ```
 
 
-## calibration [^](#ReVA file specifications)
+## calibration [^](#reva-file-specifications)
 
 Once animation is loaded, it must be adjusted on the 3D model.
 
@@ -141,7 +141,7 @@ Valid calibration must be a dictionary structured like this:
 - *correction*: dictionary containing a correction matrix splitted into euler rotation, translation XYZ and scale XYZ
 - *parent*: name of the parent group, can be set to undefined or empty string
 
-## mapping [^](#ReVA file specifications)
+## mapping [^](#reva-file-specifications)
 
 Once animation is loaded and correctly calibrated for the face of the avatar, is it time to define the relation between points and bones.
 
