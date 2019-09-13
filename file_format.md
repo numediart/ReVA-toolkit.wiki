@@ -2,6 +2,11 @@
 
 The Godot application is using json files to store animations and configurations.
 
+- [general](#general)
+- [animation](#animation)
+- [calibration](#calibration)
+- [mapping](#mapping)
+
 ## general
 
 All euler rotations will be applied using **XYZ** order in Godot.
@@ -135,3 +140,10 @@ Valid calibration must be a dictionary structured like this:
 - *points*: list of indices of points registered in the group, must be in the range [0, animation.point_count] to be considered
 - *correction*: dictionary containing a correction matrix splitted into euler rotation, translation XYZ and scale XYZ
 - *parent*: name of the parent group, can be set to undefined or empty string
+
+## mapping
+
+Once animation is loaded and correctly calibrated for the face of the avatar, is it time to define the relation between points and bones.
+
+For a the list of bones available in the default avatar, see [avatar](avatar.md).
+
