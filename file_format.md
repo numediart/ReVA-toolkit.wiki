@@ -68,6 +68,8 @@ Each frame is a dictionary with these keys:
 
 ## sound
 
+If present, the animation.sound must be a dictionary containing these keys: 
+
 ```json
 {
 	"bits_per_sample": 16,
@@ -78,6 +80,8 @@ Each frame is a dictionary with these keys:
 ```
 
 ## video
+
+If present, the animation.video must be a dictionary containing these keys: 
 
 ```json
 {
