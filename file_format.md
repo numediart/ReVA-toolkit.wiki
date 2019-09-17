@@ -69,7 +69,7 @@ Each frame is a dictionary with these keys:
 ```
 
 - *gazes*: a list of euler rotations having the same length as animation.gaze_count
-- *points*: a list of xyz positions having the same length as animation.point_count, **relative current pose_translation & normalised with the animation.aabb.size**
+- *points*: a list of xyz positions having the same length as animation.point_count, **relative current pose_translation**
 - *pose_euler*: euler rotation of the head (world space)
 - *pose_translation*:  xyz position of the head, relative to animation.aabb (world space)
 - *timestamp*: time of the frame, in seconds, must be in range [0, animation.duration]
@@ -126,7 +126,7 @@ Valid calibration must be a dictionary structured like this:
 {
 	"name": "lid_right_upper",
 	"display_name": "Right upper lid",
-	"points" : [0,1,2,3,...],
+	"points" : [[0,16],22,45,...],
 	"correction" : {
 		"rotation": [0.0,0.0,0.0],
 		"translation": [0.0,0.0,0.0],
@@ -140,9 +140,38 @@ Valid calibration must be a dictionary structured like this:
 - *name*: **unique** name of the group
 - *display_name*: string displayed in UI
 - *points*: list of indices of points registered in the group, must be in the range [0, animation.point_count] to be considered
+- - point_ranges: if you define a list with two values in the *points* list, it will interpret as start and stop point indices and a list of point index will be generated, start and stop must be in the range [0, animation.point_count] to be considered
 - *correction*: dictionary containing a correction matrix splitted into euler rotation, translation XYZ and scale XYZ (world space)
 - *parent*: name of the parent group, can be set to undefined or empty string
 - *color*: RGB color of the group
+
+for symmetric groups, like eyes or brows, you can use **symmetrical group** definition:
+
+
+```json
+{
+	"name": "eyes",
+	"display_name": "Right upper lid",
+	"symmetry": [-1.0,1.0,1.0],
+	"points" : [ [0,3,[5,12]], [15,17,[19,26]] ],
+	"correction" : {
+		"rotation": [0.0,0.0,0.0],
+		"translation": [0.0,0.0,0.0],
+		"scale": [1.0,1.0,1.0]
+	},
+	"parent" : "face",
+	"color" : [1.0,1.0,1.0]
+}
+```
+
+- *symmetry*: a symetry vector (one of the axis should be at -1), will be used to generate a matrix3x3 like this:
+```
+symmetry[0], 0, 0
+0, symmetry[1], 0
+0, 0 ,symmetry[2]
+```
+- *points*: two lists of points, with same specifications as a simple *points*, first list is the *normal* list, second list is the *inverted* list: any transformation applied on the group will be inverted on the second sub-group
+
 
 ## mapping [^](#reva-file-specifications)
 
