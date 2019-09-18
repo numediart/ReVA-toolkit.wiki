@@ -152,8 +152,12 @@ for symmetric groups, like eyes or brows, you can use **symmetrical group** defi
 {
 	"name": "eyes",
 	"display_name": "Right upper lid",
-	"symmetry": [-1.0,1.0,1.0],
 	"points" : [ [0,3,[5,12]], [15,17,[19,26]] ],
+	"symmetry": {
+		"rotation": [1.0,-1.0,1.0],
+		"translation": [-1.0,1.0,1.0],
+		"scale": [1.0,1.0,1.0]
+	},
 	"correction" : {
 		"rotation": [0.0,0.0,0.0],
 		"translation": [0.0,0.0,0.0],
@@ -164,12 +168,7 @@ for symmetric groups, like eyes or brows, you can use **symmetrical group** defi
 }
 ```
 
-- *symmetry*: a symetry vector (one of the axis should be at -1), will be used to generate a matrix3x3 like this:
-```
-symmetry[0], 0, 0
-0, symmetry[1], 0
-0, 0 ,symmetry[2]
-```
+- *symmetry*: symmetry vectors for each component of the correction
 - *points*: two lists of points, with same specifications as a simple *points*, first list is the *normal* list, second list is the *inverted* list: any transformation applied on the group will be inverted on the second sub-group
 
 
