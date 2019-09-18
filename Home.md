@@ -7,9 +7,9 @@ This is an attempt to respond to the need of the scientific community for an ope
 
 ## installation
 
-[installation](https://github.com/numediart/ReVA-toolkit/wiki/installation)
+- [installation](https://github.com/numediart/ReVA-toolkit/wiki/installation)
 
 ## specifications and formats
 
-[JSON specifications](https://github.com/numediart/ReVA-toolkit/wiki/JSON_specifications)
-[Avatar armature](https://github.com/numediart/ReVA-toolkit/wiki/Avatar_armature)
+- [JSON specifications](https://github.com/numediart/ReVA-toolkit/wiki/JSON_specifications)
+- [Avatar armature](https://github.com/numediart/ReVA-toolkit/wiki/Avatar_armature)
