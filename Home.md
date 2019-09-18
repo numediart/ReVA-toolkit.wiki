@@ -12,4 +12,5 @@ This is an attempt to respond to the need of the scientific community for an ope
 ## specifications and formats
 
 - [JSON specifications](https://github.com/numediart/ReVA-toolkit/wiki/JSON_specifications)
+- [Godot specifications](https://github.com/numediart/ReVA-toolkit/wiki/Godot_specifications)
 - [Avatar armature](https://github.com/numediart/ReVA-toolkit/wiki/Avatar_armature)
