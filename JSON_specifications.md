@@ -1,6 +1,6 @@
-# ReVA file specifications
+# ReVA JSON specifications
 
-The Godot application is using json files to store animations and configurations.
+The Godot application is using json files to store data. To be accepted by the application, see specifications below.
 
 - [general](#general-)
 - [animation](#animation-)
@@ -176,7 +176,7 @@ for symmetric groups, like eyes or brows, you can use **symmetrical group** defi
 
 Once animation is loaded and correctly calibrated for the face of the avatar, is it time to define the relation between points and bones and the behaviour of the bones.
 
-For a the list of bones available in the default avatar, see [avatar](avatar.md).
+For a the list of bones available in the default avatar, see [avatar](https://github.com/numediart/ReVA-toolkit/wiki/Avatar_armature).
 
 Valid mapping must be a dictionary with these keys:
 

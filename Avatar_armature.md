@@ -1,4 +1,4 @@
-# ReVA avatar structure
+# ReVA avatar armature
 
 The default avatar is called *joan*.
 
