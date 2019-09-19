@@ -200,31 +200,31 @@ Valid map must be a dictionary with these keys:
 {
 	"bone": "eyebrow02L",
 	"point_weights" : [],
-	"gaze" : 0,
-	"lookat_enabled": false,
-	"rot_enabled": false,
-	"rot_lock": [false,false,false],
-	"rot_mult": [1.0,1.0,1.0],
-	"trans_enabled": false,
-	"trans_lock": [false,false,false],
-	"trans_mult": [1.0,1.0,1.0]
+	"pose_euler" : {},
+	"gaze" : {},
+	"constraint" : {}
 }
 ```
 
 - *bone*: name of the avatar bone
-- *point_weights*: a list of dictionaries, see below for specification of a valid point_weight
-- *gaze*: index of the gaze rotation to use, must be in the range [0, animation.gaze_count], **if present, point_weights wil not be considered**
-- *lookat_enabled*: set to true for the bone to point towards a given position (world space), this automatically enable rotations
-- *rot_enabled*: set to true to allow bone to rotate
-- *rot_lock*: a boolean for each axis, set to true to remove one component of the rotation (world space)
-- *rot_mult*: multiplier to apply on each component of euler rotation (world space)
-- *trans_enabled*: set to true to allow bone to move
-- *trans_lock*: a boolean for each axis, set to true to remove one component of the translation (world space)
-- *trans_mult*: multiplier to apply on each component of translation (world space)
+- `optional` *point_weights*: a **list** of dictionaries, see below for specification of a valid point_weight
+- `optional` *pose_euler*: pose_euler of the current frame will be used to orient the bone, see below for specification of a valid pose_euler, if present, *point_weights* key wil not be ignored
+- `optional` *gaze*: index of the gaze rotation to use, must be in the range [0, animation.gaze_count], see below for specification of a valid gaze, if present, *point_weights* and *pose_euler* keys wil not be ignored
+- *constraint*: controls the kind of transformation, multipiers and axis locked for the bone, see below for specification of a valid constraint
+
+For map to be valid, one of these keys must be present: *point_weights*, *pose_euler* or *gaze*.
+
+Priority of these keys:
+
+- *gaze*, overwrites *point_weights* & *pose_euler*
+- *pose_euler*, overwrites *point_weights*
+- *point_weights*
+
+If none of these keys are present, the map will be ignored without invalidating the whole mapping. 
 
 ### point_weight
 
-Valid point_weight must be a **list** of dictionaries with these keys:
+Valid point_weight must be a dictionaries with these keys:
 
 ```json
 { 
@@ -235,6 +235,60 @@ Valid point_weight must be a **list** of dictionaries with these keys:
 
 - *id*: index of the animation point, must be in the range [0, animation.point_count] to be considered
 - *weight*: weight of the point on rotation or translation
+
+### pose_euler
+
+Valid pose_euler must be a **dictionary** with these keys:
+
+```json
+{
+	"damping": 0.0,
+	"weight": 1.0
+}
+```
+
+- *damping*: smooth transitions between pose_euler but implies delay
+- *weight*: weight of the pose_euler on rotation
+
+### gaze
+
+Valid gaze must be a **dictionary** with these keys:
+
+```json
+{
+	"id": 0,
+	"damping": 0.0,
+	"weight": 1.0
+}
+```
+
+- *id*: index of the gaze orientation, must be in the range [0, animation.gaze_count] to be considered
+- *damping*: smooth transitions between pose_euler but implies delay
+- *weight*: weight of the  gaze orientation on rotation
+
+### constraint
+
+Valid constraint must be a dictionary with these keys:
+
+```json
+{
+	"lookat_enabled": false,
+	"rot_enabled": false,
+	"rot_lock": [false,false,false],
+	"rot_mult": [1.0,1.0,1.0],
+	"trans_enabled": false,
+	"trans_lock": [false,false,false],
+	"trans_mult": [1.0,1.0,1.0]
+}
+```
+
+- *lookat_enabled*: set to true for the bone to point towards a given position (world space), this automatically enable rotations
+- *rot_enabled*: set to true to allow bone to rotate
+- *rot_lock*: a boolean for each axis, set to true to remove one component of the rotation (world space)
+- *rot_mult*: multiplier to apply on each component of euler rotation (world space)
+- *trans_enabled*: set to true to allow bone to move
+- *trans_lock*: a boolean for each axis, set to true to remove one component of the translation (world space)
+- *trans_mult*: multiplier to apply on each component of translation (world space)
 
 ## project [^](#reva-file-specifications)
 
