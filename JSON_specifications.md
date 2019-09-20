@@ -185,11 +185,13 @@ Valid mapping must be a dictionary with these keys:
 	"type" : "ReVA_mapping",
 	"version" : 1,
 	"display_name": "Openface mapping",
+	"attachment_bone" : "nose_tip",
 	"maps": []
 }
 ```
 
 - *display_name*: string displayed in UI
+- *attachement_bone*: name of the bone used as basis for the animation points
 - *maps*: a list of dictionaries, see below for specification of a valid map
 
 ### map

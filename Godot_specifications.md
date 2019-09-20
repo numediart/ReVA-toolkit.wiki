@@ -30,6 +30,7 @@ func _ready():
 
 ```gdscript
 {
+	'type': ReVA_TYPE_ANIM,
 	'path': null,
 	'original': null,
 	'content': null,
@@ -53,6 +54,7 @@ see [JSON specifications](https://github.com/numediart/ReVA-toolkit/wiki/JSON_sp
 
 ```gdscript
 {
+	'type': ReVA_TYPE_CALIB,
 	'path': null,
 	'original': null,
 	'content': null,
@@ -100,3 +102,28 @@ Once loaded, *calibration.content* has a *hierarchy* field containing a tree of 
 	}
 ]
 ```
+
+## model structure
+
+```gdscript
+{
+	'type': ReVA_TYPE_MODEL,
+	'path': null,
+	'node': null,
+	'attachments': {
+		'list':[],
+		'dict':{}
+	},
+	'face_bones': [],
+	'success': false,
+	'errors': []
+}
+```
+
+- *path*: path to the model resource, must be in godot format and point to a scene with a skeleton object as root
+- *node*: root object of the loaded scene, must be a skeleton
+- *attachments*: at loading, *BoneAttachment*s are generated for each bone in the skeleton and referenced in 2 ways: via the bone name in *attachments.dict[bone name] = boneattachment* and in a list of all generated *BoneAttachment*s; if there are *BoneAttachment* already in the skeleton, they will not be listed in this field
+- *face_bones*: if skeleton has a *ReVA_avatar_configuration.gd* linked to it, parameter *face_bones* will be used to populate this list with references to related *BoneAttachment*
+- *success*: boolean set to true if the json has been loaded successfully
+- *errors*: a list of errors with level (ReVA_ERROR, ReVA_WARNING or ReVA_INFO) with text description
+
